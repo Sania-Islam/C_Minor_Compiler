@@ -1,0 +1,7 @@
+Thu Dec  3 18:16:07 +06 2026
+Python 3.14.4
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+GNU assembler (GNU Binutils for Ubuntu) 2.46
+/usr/local/bin/qbe
+QBE 1.3 from https://c9x.me/compile/releases.html
+Description:	Ubuntu 26.04.1 LTS

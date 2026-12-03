@@ -1,0 +1,50 @@
+# C Minor student IR (three-address code)
+function int main()
+  locals sum.1, touched.2, i.3, sum.4
+    sum.1 = 0
+    touched.2 = 0
+    i.3 = 1
+L0:
+    t0 = i.3 <= 5
+    if t0 goto L1 else L3
+L1:
+    t1 = i.3 == 3
+    if t1 goto L4 else L5
+L4:
+    goto L2
+L5:
+    sum.4 = 9
+    t2 = sum.4 + 1
+    sum.4 = t2
+    t3 = sum.1 + i.3
+    sum.1 = t3
+L2:
+    t4 = i.3 + 1
+    i.3 = t4
+    goto L0
+L3:
+    goto L7
+L8:
+    touched.2 = 1
+    if 1 goto L6 else L7
+L6:
+    return 1
+L7:
+    goto L9
+L11:
+    touched.2 = 2
+    if 2 goto L9 else L10
+L9:
+L10:
+    t5 = sum.1 != 12
+    if t5 goto L12 else L13
+L12:
+    return 1
+L13:
+    t6 = touched.2 != 0
+    if t6 goto L14 else L15
+L14:
+    return 1
+L15:
+    return 0
+end

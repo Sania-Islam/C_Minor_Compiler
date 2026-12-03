@@ -1,0 +1,55 @@
+Program @1:1-10:1
+  funcs:
+    FuncDecl ret='int' name='fact' @1:1-1:17
+      params:
+        Param name='n' @1:10-1:15
+    FuncDef ret='int' name='main' @2:1-5:2
+      body:
+        Block @2:16-5:2
+          items:
+            If @3:2-3:31
+              cond:
+                Binary op='!=' @3:6-3:20 : int
+                  left:
+                    Call name='fact' @3:6-3:13 : int
+                      args:
+                        IntLit value=5 @3:11-3:12 : int
+                  right:
+                    IntLit value=120 @3:17-3:20 : int
+              then:
+                Return @3:22-3:31
+                  expr:
+                    IntLit value=1 @3:29-3:30 : int
+            Return @4:2-4:11
+              expr:
+                IntLit value=0 @4:9-4:10 : int
+    FuncDef ret='int' name='fact' @6:1-9:2
+      params:
+        Param name='n' @6:10-6:15
+      body:
+        Block @6:17-9:2
+          items:
+            If @7:2-7:23
+              cond:
+                Binary op='<=' @7:6-7:12 : int
+                  left:
+                    Var name='n' @7:6-7:7 : int lvalue
+                  right:
+                    IntLit value=1 @7:11-7:12 : int
+              then:
+                Return @7:14-7:23
+                  expr:
+                    IntLit value=1 @7:21-7:22 : int
+            Return @8:2-8:25
+              expr:
+                Binary op='*' @8:9-8:24 : int
+                  left:
+                    Var name='n' @8:9-8:10 : int lvalue
+                  right:
+                    Call name='fact' @8:13-8:24 : int
+                      args:
+                        Binary op='-' @8:18-8:23 : int
+                          left:
+                            Var name='n' @8:18-8:19 : int lvalue
+                          right:
+                            IntLit value=1 @8:22-8:23 : int

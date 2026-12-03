@@ -1,0 +1,131 @@
+Program @1:1-15:1
+  funcs:
+    FuncDef ret='int' name='main' @1:1-14:2
+      body:
+        Block @1:16-14:2
+          items:
+            VarDecl name='sum' @2:2-2:14
+              init:
+                IntLit value=0 @2:12-2:13 : int
+            VarDecl name='touched' @3:2-3:18
+              init:
+                IntLit value=0 @3:16-3:17 : int
+            For @4:2-8:3
+              init:
+                VarDecl name='i' @4:7-4:17
+                  init:
+                    IntLit value=1 @4:15-4:16 : int
+              cond:
+                Binary op='<=' @4:18-4:24 : int
+                  left:
+                    Var name='i' @4:18-4:19 : int lvalue
+                  right:
+                    IntLit value=5 @4:23-4:24 : int
+              update:
+                Assign @4:26-4:35 : int
+                  target:
+                    Var name='i' @4:26-4:27 : int lvalue
+                  value:
+                    Binary op='+' @4:30-4:35 : int
+                      left:
+                        Var name='i' @4:30-4:31 : int lvalue
+                      right:
+                        IntLit value=1 @4:34-4:35 : int
+              body:
+                Block @4:37-8:3
+                  items:
+                    If @5:2-5:23
+                      cond:
+                        Binary op='==' @5:6-5:12 : int
+                          left:
+                            Var name='i' @5:6-5:7 : int lvalue
+                          right:
+                            IntLit value=3 @5:11-5:12 : int
+                      then:
+                        Continue @5:14-5:23
+                    Block @6:2-6:33
+                      items:
+                        VarDecl name='sum' @6:4-6:16
+                          init:
+                            IntLit value=9 @6:14-6:15 : int
+                        ExprStmt @6:17-6:31
+                          expr:
+                            Assign @6:17-6:30 : int
+                              target:
+                                Var name='sum' @6:17-6:20 : int lvalue
+                              value:
+                                Binary op='+' @6:23-6:30 : int
+                                  left:
+                                    Var name='sum' @6:23-6:26 : int lvalue
+                                  right:
+                                    IntLit value=1 @6:29-6:30 : int
+                    ExprStmt @7:2-7:16
+                      expr:
+                        Assign @7:2-7:15 : int
+                          target:
+                            Var name='sum' @7:2-7:5 : int lvalue
+                          value:
+                            Binary op='+' @7:8-7:15 : int
+                              left:
+                                Var name='sum' @7:8-7:11 : int lvalue
+                              right:
+                                Var name='i' @7:14-7:15 : int lvalue
+            If @9:2-9:35
+              cond:
+                Binary op='&&' @9:6-9:24 : int
+                  left:
+                    IntLit value=0 @9:6-9:7 : int
+                  right:
+                    Paren @9:11-9:24 : int
+                      expr:
+                        Assign @9:12-9:23 : int
+                          target:
+                            Var name='touched' @9:12-9:19 : int lvalue
+                          value:
+                            IntLit value=1 @9:22-9:23 : int
+              then:
+                Return @9:26-9:35
+                  expr:
+                    IntLit value=1 @9:33-9:34 : int
+            If @10:2-10:31
+              cond:
+                Binary op='||' @10:6-10:24 : int
+                  left:
+                    IntLit value=1 @10:6-10:7 : int
+                  right:
+                    Paren @10:11-10:24 : int
+                      expr:
+                        Assign @10:12-10:23 : int
+                          target:
+                            Var name='touched' @10:12-10:19 : int lvalue
+                          value:
+                            IntLit value=2 @10:22-10:23 : int
+              then:
+                Block @10:26-10:31
+                  items:
+                    ExprStmt @10:28-10:29
+            If @11:2-11:26
+              cond:
+                Binary op='!=' @11:6-11:15 : int
+                  left:
+                    Var name='sum' @11:6-11:9 : int lvalue
+                  right:
+                    IntLit value=12 @11:13-11:15 : int
+              then:
+                Return @11:17-11:26
+                  expr:
+                    IntLit value=1 @11:24-11:25 : int
+            If @12:2-12:29
+              cond:
+                Binary op='!=' @12:6-12:18 : int
+                  left:
+                    Var name='touched' @12:6-12:13 : int lvalue
+                  right:
+                    IntLit value=0 @12:17-12:18 : int
+              then:
+                Return @12:20-12:29
+                  expr:
+                    IntLit value=1 @12:27-12:28 : int
+            Return @13:2-13:11
+              expr:
+                IntLit value=0 @13:9-13:10 : int

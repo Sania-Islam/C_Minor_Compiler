@@ -1,0 +1,21 @@
+# C Minor student IR (three-address code)
+function int main()
+    t0 = call fact(5)
+    t1 = t0 != 120
+    if t1 goto L0 else L1
+L0:
+    return 1
+L1:
+    return 0
+end
+function int fact(n.1)
+    t0 = n.1 <= 1
+    if t0 goto L0 else L1
+L0:
+    return 1
+L1:
+    t1 = n.1 - 1
+    t2 = call fact(t1)
+    t3 = n.1 * t2
+    return t3
+end

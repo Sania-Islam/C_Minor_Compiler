@@ -1,0 +1,25 @@
+scope 0 file parent=-
+  func main : int(void) declared 1:5 defined 1:5
+scope 1 function main parent=0
+  var sum : int at 2:6 ir=sum.1
+  var touched : int at 3:6 ir=touched.2
+scope 2 for parent=1
+  var i : int at 4:11 ir=i.3
+scope 3 block parent=2
+scope 4 block parent=3
+  var sum : int at 6:8 ir=sum.4
+scope 5 block parent=1
+resolutions:
+  4:18 i -> var i (scope 2, declared 4:11)
+  4:26 i -> var i (scope 2, declared 4:11)
+  4:30 i -> var i (scope 2, declared 4:11)
+  5:6 i -> var i (scope 2, declared 4:11)
+  6:17 sum -> var sum (scope 4, declared 6:8)
+  6:23 sum -> var sum (scope 4, declared 6:8)
+  7:2 sum -> var sum (scope 1, declared 2:6)
+  7:8 sum -> var sum (scope 1, declared 2:6)
+  7:14 i -> var i (scope 2, declared 4:11)
+  9:12 touched -> var touched (scope 1, declared 3:6)
+  10:12 touched -> var touched (scope 1, declared 3:6)
+  11:6 sum -> var sum (scope 1, declared 2:6)
+  12:6 touched -> var touched (scope 1, declared 3:6)

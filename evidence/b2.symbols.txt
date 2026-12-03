@@ -1,0 +1,12 @@
+scope 0 file parent=-
+  func fact : int(int) declared 1:5 defined 6:5
+  func main : int(void) declared 2:5 defined 2:5
+scope 1 function main parent=0
+scope 2 function fact parent=0
+  param n : int at 6:14 ir=n.1
+resolutions:
+  3:6 fact -> func fact (scope 0, declared 1:5)
+  7:6 n -> param n (scope 2, declared 6:14)
+  8:9 n -> param n (scope 2, declared 6:14)
+  8:18 n -> param n (scope 2, declared 6:14)
+  8:13 fact -> func fact (scope 0, declared 1:5)

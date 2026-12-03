@@ -1,0 +1,6 @@
+date: Thu Dec  3 12:56:46 UTC 2026
+backend: qbe
+python: Python 3.14.4
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+GNU assembler (GNU Binutils for Ubuntu) 2.46
+/usr/local/bin/qbe
